@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash MiniMemo_mac.sh
+      - run: |
+          sleep 8
+          screencapture -x screen.png || true
+          cp ~/Downloads/MiniMemo_mac.zip .
+          pgrep -x MiniMemo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MiniMemo
+          path: |
+            MiniMemo_mac.zip
+            screen.png
